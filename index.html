@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chá de Casa Nova — Elisa e Gustavo</title>
+<meta name="description" content="Confirme sua presença no chá de casa nova de Elisa e Gustavo — sábado, 30 de janeiro, 15h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: delicado, como o convite. IDEA: o próprio cartão do convite, agora respondível.
+   PICTURE: cartão branco sobre azulejo verde-sálvia. COLOUR: sálvia + branco + verde-oliva escuro.
+   TYPE: Great Vibes para os nomes, Jost leve para o resto. LAYOUT: uma coluna calma, centralizada. */
+:root{--sage:#8fa38a;--sage-l:#dfe6da;--sage-d:#5d7058;--ink:#4a5a46;--card:rgba(255,255,255,.93)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;font:300 16px/1.55 Jost,system-ui,sans-serif;color:var(--ink);
+  background-color:var(--sage-l);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238fa38a' stroke-opacity='.45' stroke-width='2'%3E%3Crect x='1' y='1' width='118' height='118'/%3E%3Ccircle cx='60' cy='60' r='26'/%3E%3Cpath d='M60 10 L110 60 L60 110 L10 60Z'/%3E%3Cpath d='M60 34 C70 48 70 72 60 86 C50 72 50 48 60 34Z' fill='%238fa38a' fill-opacity='.25'/%3E%3Cpath d='M34 60 C48 50 72 50 86 60 C72 70 48 70 34 60Z' fill='%238fa38a' fill-opacity='.25'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='120' cy='0' r='16'/%3E%3Ccircle cx='0' cy='120' r='16'/%3E%3Ccircle cx='120' cy='120' r='16'/%3E%3C/g%3E%3C/svg%3E");
+  display:grid;place-items:center;padding:clamp(16px,5vw,56px) 14px}
+.card{width:100%;max-width:520px;background:var(--card);border-radius:22px;padding:clamp(28px,6vw,48px) clamp(20px,6vw,44px);
+  box-shadow:0 20px 50px rgba(60,80,55,.18);text-align:center;position:relative;overflow:hidden}
+.leaf{position:absolute;width:110px;opacity:.55;pointer-events:none}
+.leaf.a{top:-18px;right:-22px;transform:rotate(25deg)}.leaf.b{bottom:-24px;left:-26px;transform:rotate(200deg)}
+.kicker{letter-spacing:.06em;font-size:20px;color:var(--sage);line-height:1.15;margin:0}
+h1{font:400 clamp(44px,11vw,64px)/1.05 "Great Vibes",cursive;color:var(--sage-d);margin:6px 0 14px}
+.date{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--sage);font-size:22px}
+.date b{font-size:54px;font-weight:300;line-height:1}
+.date span{border-bottom:1px solid var(--sage);padding:0 6px 2px}
+.month{font-size:22px;color:var(--sage);letter-spacing:.08em;margin-top:2px}
+.place{margin:14px 0 26px;font-size:15px}
+.place strong{font-weight:500}
+form{text-align:left;display:grid;gap:16px}
+label{font-weight:400;font-size:15px;display:block;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid #c7d2c2;border-radius:12px;background:#fff}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--sage-d);outline-offset:2px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice label{margin:0;min-height:48px;display:grid;place-items:center;border:1px solid #c7d2c2;border-radius:12px;cursor:pointer;background:#fff;transition:.15s}
+.choice input:checked+label{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.choice input:focus-visible+label{outline:2px solid var(--sage-d);outline-offset:2px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid #c7d2c2;background:#fff;font-size:22px;color:var(--sage-d);cursor:pointer}
+.step output{min-width:2ch;text-align:center;font-size:22px;font-weight:400}
+.hint{font-size:13px;color:#7b8a77;margin:4px 0 0}
+.btn{min-height:50px;border:0;border-radius:999px;background:var(--sage-d);color:#fff;font:500 16px Jost,sans-serif;letter-spacing:.04em;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:15px;text-align:center;margin:0;min-height:1.4em}
+.msg.err{color:#a3463a}
+.done h2{font:400 42px/1.1 "Great Vibes",cursive;color:var(--sage-d);margin:10px 0 6px}
+.link{background:none;border:0;color:var(--sage-d);text-decoration:underline;font:inherit;cursor:pointer;padding:8px}
+[hidden]{display:none!important}
+/* painel */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:#f3f6f1;border-radius:14px;padding:14px 6px}
+.stat b{display:block;font-size:34px;font-weight:400;color:var(--sage-d);line-height:1.1}
+.stat small{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th,td{padding:8px 6px;border-bottom:1px solid #e3e9e0;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <svg class="leaf a" viewBox="0 0 100 160" aria-hidden="true"><path d="M50 5 C90 40 90 110 50 155 C10 110 10 40 50 5Z" fill="#8fa38a"/><path d="M50 15 V150" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>
+  <svg class="leaf b" viewBox="0 0 100 160" aria-hidden="true"><path d="M50 5 C90 40 90 110 50 155 C10 110 10 40 50 5Z" fill="#8fa38a"/><path d="M50 15 V150" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>
+
+  <p class="kicker">CHÁ DE<br>CASA NOVA</p>
+  <h1>Elisa e Gustavo</h1>
+  <div class="date"><span>sáb</span><b>30</b><span>15H</span></div>
+  <div class="month">JANEIRO</div>
+  <p class="place">Casa do Estudante da UFRGS · <strong>Terraço</strong></p>
+
+  <!-- Formulário de presença -->
+  <section id="rsvp">
+    <form id="form" novalidate>
+      <div>
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="name" maxlength="80" required placeholder="Nome e sobrenome">
+      </div>
+      <div>
+        <label>Você vai?</label>
+        <div class="choice" role="radiogroup">
+          <input type="radio" id="sim" name="vai" value="sim" checked><label for="sim">Vou sim!</label>
+          <input type="radio" id="nao" name="vai" value="nao"><label for="nao">Não poderei ir</label>
+        </div>
+      </div>
+      <div id="qtdBox">
+        <label id="qtdLbl">Quantas pessoas, contando com você?</label>
+        <div class="step" aria-labelledby="qtdLbl">
+          <button type="button" id="menos" aria-label="Menos uma pessoa">−</button>
+          <output id="qtd" aria-live="polite">1</output>
+          <button type="button" id="mais" aria-label="Mais uma pessoa">+</button>
+        </div>
+      </div>
+      <div>
+        <label for="recado">Recado para os noivos da casa <span class="hint">(opcional)</span></label>
+        <textarea id="recado" name="recado" rows="2" maxlength="300"></textarea>
+      </div>
+      <button class="btn" id="enviar" type="submit">Confirmar resposta</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Depois de enviar -->
+  <section id="done" class="done" hidden>
+    <h2 id="doneTit">Obrigado!</h2>
+    <p id="doneTxt"></p>
+    <button class="link" id="denovo" type="button">Mudar minha resposta</button>
+  </section>
+
+  <!-- Painel da Elisa: abra o site com #painel no fim do link -->
+  <section id="painel" hidden>
+    <form id="login" style="margin-top:8px">
+      <div><label for="key">Senha do painel</label><input id="key" type="password" autocomplete="current-password"></div>
+      <button class="btn" type="submit">Ver respostas</button>
+      <p class="msg" id="pmsg" role="status"></p>
+    </form>
+    <div id="res" hidden>
+      <div class="stats">
+        <div class="stat"><b id="sTotal">0</b><small>pessoas vão</small></div>
+        <div class="stat"><b id="sConf">0</b><small>respostas “sim”</small></div>
+        <div class="stat"><b id="sNao">0</b><small>não vão</small></div>
+      </div>
+      <table><thead><tr><th>Nome</th><th>Vai?</th><th class="n">Pessoas</th></tr></thead><tbody id="tb"></tbody></table>
+      <button class="link" id="atualizar" type="button">Atualizar</button>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+  // >>> Cole aqui a URL do Apps Script (termina em /exec)
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwbAQz15dl8M-dVK2IqH3cBETCAnnSXPjJoNFm951Jfgc0O_bSBiFAa3z0U5XDQvdw/exec';
+
+  const $ = id => document.getElementById(id);
+  const configurado = API_URL.startsWith('https://script.google.com/');
+  let qtd = 1;
+
+  const setQtd = n => { qtd = Math.max(1, Math.min(10, n)); $('qtd').textContent = qtd; };
+  $('menos').onclick = () => setQtd(qtd - 1);
+  $('mais').onclick = () => setQtd(qtd + 1);
+  const syncVai = () => { $('qtdBox').hidden = !$('sim').checked; };
+  $('sim').onchange = syncVai; $('nao').onchange = syncVai;
+
+  // lembra o nome se a pessoa voltar
+  try { $('nome').value = localStorage.getItem('rsvp-nome') || ''; } catch (e) {}
+
+  $('form').onsubmit = async ev => {
+    ev.preventDefault();
+    const msg = $('msg'); msg.className = 'msg';
+    const nome = $('nome').value.trim();
+    if (nome.length < 2) { msg.textContent = 'Escreva seu nome, por favor.'; msg.className = 'msg err'; $('nome').focus(); return; }
+    if (!configurado) { msg.textContent = 'O site ainda não está ligado à planilha (falta a URL do Apps Script).'; msg.className = 'msg err'; return; }
+    const vai = $('sim').checked;
+    const body = new URLSearchParams({ nome, vai: vai ? 'sim' : 'nao', pessoas: vai ? qtd : 0, recado: $('recado').value.trim() });
+    $('enviar').disabled = true; msg.textContent = 'Enviando…';
+    try {
+      const r = await fetch(API_URL, { method: 'POST', body });
+      const j = await r.json();
+      if (!j.ok) throw new Error();
+      try { localStorage.setItem('rsvp-nome', nome); } catch (e) {}
+      $('rsvp').hidden = true; $('done').hidden = false;
+      $('doneTit').textContent = vai ? 'Te esperamos!' : 'Que pena!';
+      $('doneTxt').textContent = vai
+        ? (qtd === 1 ? 'Sua presença está confirmada.' : `Presença confirmada para ${qtd} pessoas.`)
+        : 'Obrigado por avisar — vamos sentir sua falta.';
+      msg.textContent = '';
+    } catch (e) {
+      msg.textContent = 'Não deu para enviar agora. Tente de novo em instantes.'; msg.className = 'msg err';
+    } finally { $('enviar').disabled = false; }
+  };
+  $('denovo').onclick = () => { $('done').hidden = true; $('rsvp').hidden = false; };
+
+  // ---------- Painel ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let chave = '';
+  const carregar = async () => {
+    const pm = $('pmsg'); pm.className = 'msg'; pm.textContent = 'Carregando…';
+    try {
+      const r = await fetch(API_URL + '?key=' + encodeURIComponent(chave));
+      const j = await r.json();
+      if (!j.ok) { pm.textContent = 'Senha incorreta.'; pm.className = 'msg err'; return; }
+      pm.textContent = ''; $('login').hidden = true; $('res').hidden = false;
+      $('sTotal').textContent = j.totalPessoas; $('sConf').textContent = j.confirmaram; $('sNao').textContent = j.naoVao;
+      const lista = j.lista.sort((a, b) => (b.vai - a.vai) || a.nome.localeCompare(b.nome, 'pt-BR'));
+      $('tb').innerHTML = lista.length
+        ? lista.map(x => `<tr><td>${esc(x.nome)}${x.recado ? `<br><small>“${esc(x.recado)}”</small>` : ''}</td><td>${x.vai ? 'Sim' : 'Não'}</td><td class="n">${Number(x.pessoas) || 0}</td></tr>`).join('')
+        : '<tr><td colspan="3">Ninguém respondeu ainda.</td></tr>';
+    } catch (e) { pm.textContent = 'Não consegui carregar. Confira a URL do Apps Script.'; pm.className = 'msg err'; }
+  };
+  $('login').onsubmit = ev => { ev.preventDefault(); chave = $('key').value; carregar(); };
+  $('atualizar').onclick = carregar;
+
+  const rota = () => {
+    const p = location.hash === '#painel';
+    $('painel').hidden = !p; $('rsvp').hidden = p; $('done').hidden = true;
+  };
+  window.addEventListener('hashchange', rota); rota(); syncVai();
+}
+</script>
+</body>
+</html>
