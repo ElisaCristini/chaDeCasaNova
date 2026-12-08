@@ -58,6 +58,23 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--sage-d);
 table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 th,td{padding:8px 6px;border-bottom:1px solid #e3e9e0;vertical-align:top}
 td.n{text-align:right;white-space:nowrap}
+/* contagem, como chegar, agenda */
+.count{display:inline-block;margin:0 0 4px;padding:4px 14px;border-radius:999px;background:#f3f6f1;color:var(--sage-d);font-size:14px;letter-spacing:.04em}
+.place{margin:14px 0 6px}
+.addr{margin:0 0 14px;font-size:14px;color:#6f7f6b}
+.actions{display:grid;gap:10px;margin:0 0 28px}
+.actions p{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #c7d2c2;border-radius:999px;background:#fff;color:var(--sage-d);font:400 14px Jost,sans-serif;text-decoration:none;cursor:pointer}
+.pill:hover{border-color:var(--sage-d)}
+.pill:focus-visible{outline:2px solid var(--sage-d);outline-offset:2px}
+/* mural */
+#mural{margin-top:30px;text-align:left}
+#mural h2{font:400 36px/1.1 "Great Vibes",cursive;color:var(--sage-d);text-align:center;margin:0 0 14px}
+.recados{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.recados li{background:#f3f6f1;border-radius:14px;padding:12px 16px}
+.recados q{display:block;font-style:normal;overflow-wrap:anywhere}
+.recados small{display:block;margin-top:4px;color:#7b8a77}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -70,7 +87,26 @@ td.n{text-align:right;white-space:nowrap}
   <h1>Elisa e Gustavo</h1>
   <div class="date"><span>sáb</span><b>30</b><span>15H</span></div>
   <div class="month">JANEIRO</div>
-  <p class="place">Casa do Estudante da UFRGS · <strong>Terraço</strong></p>
+  <p class="place"><strong>Salão de festas</strong></p>
+  <p class="addr">R. Gen. Câmara, 413 · Centro Histórico<br>Porto Alegre – RS · 90010-230</p>
+  <p class="count" id="count" hidden></p>
+
+  <div class="actions">
+    <div>
+      <p>Como chegar</p>
+      <div class="pills">
+        <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=R.+Gen.+C%C3%A2mara%2C+413+-+Centro+Hist%C3%B3rico%2C+Porto+Alegre+-+RS%2C+90010-230">Google Maps</a>
+        <a class="pill" target="_blank" rel="noopener" href="https://waze.com/ul?q=R.%20Gen.%20C%C3%A2mara%2C%20413%2C%20Porto%20Alegre%20-%20RS&navigate=yes">Waze</a>
+      </div>
+    </div>
+    <div>
+      <p>Salvar na agenda</p>
+      <div class="pills">
+        <a class="pill" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ch%C3%A1%20de%20Casa%20Nova%20%E2%80%94%20Elisa%20e%20Gustavo&dates=20270130T150000/20270130T190000&ctz=America/Sao_Paulo&location=Sal%C3%A3o%20de%20festas%20%C2%B7%20R.%20Gen.%20C%C3%A2mara%2C%20413%20-%20Centro%20Hist%C3%B3rico%2C%20Porto%20Alegre%20-%20RS%2C%2090010-230">Google Agenda</a>
+        <button class="pill" type="button" id="ics">iPhone / Outlook</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Formulário de presença -->
   <section id="rsvp">
@@ -96,7 +132,8 @@ td.n{text-align:right;white-space:nowrap}
       </div>
       <div>
         <label for="recado">Recado para os pombinhos <span class="hint">(opcional)</span></label>
-        <textarea id="recado" name="recado" rows="2" maxlength="300"></textarea>
+        <textarea id="recado" name="recado" rows="2" maxlength="300" aria-describedby="recadoHint"></textarea>
+        <p class="hint" id="recadoHint">Seu recado e seu primeiro nome aparecem no mural do site.</p>
       </div>
       <button class="btn" id="enviar" type="submit">Confirmar resposta</button>
       <p class="msg" id="msg" role="status"></p>
@@ -108,6 +145,12 @@ td.n{text-align:right;white-space:nowrap}
     <h2 id="doneTit">Obrigado!</h2>
     <p id="doneTxt"></p>
     <button class="link" id="denovo" type="button">Mudar minha resposta</button>
+  </section>
+
+  <!-- Mural de recados (só aparece quando houver recados) -->
+  <section id="mural" hidden aria-labelledby="muralTit">
+    <h2 id="muralTit">Mural de recados</h2>
+    <ul class="recados" id="recados"></ul>
   </section>
 
   <!-- Painel da Elisa: abra o site com #painel no fim do link -->
@@ -167,6 +210,7 @@ td.n{text-align:right;white-space:nowrap}
         ? (qtd === 1 ? 'Sua presença está confirmada.' : `Presença confirmada para ${qtd} pessoas.`)
         : 'Obrigado por avisar — vamos sentir sua falta.';
       msg.textContent = '';
+      carregarMural();
     } catch (e) {
       msg.textContent = 'Não deu para enviar agora. Tente de novo em instantes.'; msg.className = 'msg err';
     } finally { $('enviar').disabled = false; }
@@ -193,9 +237,57 @@ td.n{text-align:right;white-space:nowrap}
   $('login').onsubmit = ev => { ev.preventDefault(); chave = $('key').value; carregar(); };
   $('atualizar').onclick = carregar;
 
+  // ---------- Contagem regressiva ----------
+  const FESTA = new Date('2027-01-30T15:00:00-03:00');
+  const contar = () => {
+    const el = $('count');
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const dia = new Date(FESTA); dia.setHours(0, 0, 0, 0);
+    const dias = Math.round((dia - hoje) / 864e5);
+    if (Date.now() > FESTA.getTime() + 6 * 36e5) { el.hidden = true; return; }
+    el.textContent = dias > 1 ? `Faltam ${dias} dias` : dias === 1 ? 'É amanhã!' : 'É hoje!';
+    el.hidden = false;
+  };
+  contar(); setInterval(contar, 60e3);
+
+  // ---------- Salvar na agenda (.ics) ----------
+  $('ics').onclick = () => {
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//cha-casa-nova//PT', 'BEGIN:VEVENT',
+      'UID:cha-casa-nova-elisa-gustavo-20270130', 'DTSTAMP:20261208T000000Z',
+      'DTSTART:20270130T180000Z', 'DTEND:20270130T220000Z',
+      'SUMMARY:Chá de Casa Nova — Elisa e Gustavo',
+      'LOCATION:Salão de festas · R. Gen. Câmara\\, 413 - Centro Histórico\\, Porto Alegre - RS\\, 90010-230',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'cha-de-casa-nova.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  // ---------- Mural de recados ----------
+  // Precisa do trecho "mural" no Apps Script; sem ele o mural simplesmente não aparece.
+  const carregarMural = async () => {
+    if (!configurado) return;
+    try {
+      const r = await fetch(API_URL + '?mural=1');
+      const j = await r.json();
+      if (!j.ok || !Array.isArray(j.recados)) return;
+      const porNome = new Map();   // se a pessoa respondeu mais de uma vez, fica o último recado
+      j.recados.forEach(x => { if (x && x.recado && String(x.recado).trim()) porNome.set(String(x.nome).trim().toLowerCase(), x); });
+      const lista = [...porNome.values()].reverse();
+      if (!lista.length) return;
+      $('recados').innerHTML = lista.map(x =>
+        `<li><q>${esc(String(x.recado).trim())}</q><small>— ${esc(String(x.nome).trim().split(/\s+/)[0])}</small></li>`).join('');
+      if (location.hash !== '#painel') $('mural').hidden = false;
+    } catch (e) {}
+  };
+  carregarMural();
+
   const rota = () => {
     const p = location.hash === '#painel';
     $('painel').hidden = !p; $('rsvp').hidden = p; $('done').hidden = true;
+    $('mural').hidden = p || !$('recados').children.length;
   };
   window.addEventListener('hashchange', rota); rota(); syncVai();
 }
