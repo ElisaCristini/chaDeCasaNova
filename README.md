@@ -10,7 +10,7 @@ Site de confirmação de presença do chá de casa nova.
 - **Como chegar:** abre o endereço no Google Maps ou no Waze.
 - **Salvar na agenda:** Google Agenda, ou um arquivo `.ics` para iPhone e Outlook.
 - **Contagem regressiva** até o dia da festa.
-- **Lista de presentes:** página separada ([`presentes.html`](presentes.html)) com os itens da lista do Bazar Zaffari e as lojas onde comprar. É só uma lista para consulta: ninguém marca o que vai dar.
+- **Lista de presentes:** página separada ([`presentes.html`](presentes.html)) com os itens da lista do Bazar Zaffari e as lojas onde comprar. O convidado toca no item que vai dar para reservá-lo, e assim ninguém repete presente. A reserva é anônima: guarda só o código do produto e um identificador aleatório do navegador, que permite desfazer a reserva no mesmo aparelho.
 - **Mural de recados:** mostra os recados com o primeiro nome de quem escreveu.
 - **Painel de respostas:** abra o site com `#painel` no fim do link e digite a senha para ver quem confirmou.
 
@@ -25,6 +25,10 @@ O Apps Script responde a três pedidos:
 | `POST` com `nome`, `vai`, `pessoas` e `recado` | grava a resposta na planilha |
 | `GET ?key=<senha>` | devolve as respostas para o painel |
 | `GET ?mural=1` | devolve os recados (só o primeiro nome) para o mural |
+| `GET ?presentes=1` | devolve os códigos dos presentes já reservados |
+| `POST` com `acao=marcar` ou `acao=desmarcar`, `id` e `token` | reserva ou libera um presente |
+
+O código da reserva de presentes está em [`apps-script-presentes.gs`](apps-script-presentes.gs), com as instruções de instalação no começo do arquivo.
 
 Depois de mudar o Apps Script, publique de novo em **Implantar → Gerenciar implantações → Nova versão**. Assim o link continua o mesmo.
 
