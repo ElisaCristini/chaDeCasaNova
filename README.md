@@ -4,9 +4,6 @@ Site de confirmação de presença do chá de casa nova.
 
 **Site no ar:** https://elisacristini.github.io/chaDeCasaNova/
 
-📅 Sábado, 30 de janeiro de 2027, às 15h
-📍 Salão de festas — R. Gen. Câmara, 413 · Centro Histórico, Porto Alegre – RS
-
 ## O que o site faz
 
 - **Confirmação de presença:** o convidado diz se vai, quantas pessoas leva e pode deixar um recado.
