@@ -10,12 +10,13 @@ Site de confirmação de presença do chá de casa nova.
 - **Como chegar:** abre o endereço no Google Maps ou no Waze.
 - **Salvar na agenda:** Google Agenda, ou um arquivo `.ics` para iPhone e Outlook.
 - **Contagem regressiva** até o dia da festa.
+- **Lista de presentes:** página separada ([`presentes.html`](presentes.html)) com os itens da lista do Bazar Zaffari e as lojas onde comprar. É só uma lista para consulta: ninguém marca o que vai dar.
 - **Mural de recados:** mostra os recados com o primeiro nome de quem escreveu.
 - **Painel de respostas:** abra o site com `#painel` no fim do link e digite a senha para ver quem confirmou.
 
 ## Como funciona
 
-O site inteiro está em um único arquivo, o [`index.html`](index.html), sem nenhuma instalação. As respostas vão para uma planilha do Google por meio de um Google Apps Script. A URL do script fica na constante `API_URL`, no começo do `<script>` do `index.html`.
+O site são dois arquivos HTML, sem nenhuma instalação: o [`index.html`](index.html) (convite e confirmação) e o [`presentes.html`](presentes.html) (lista de presentes). As respostas vão para uma planilha do Google por meio de um Google Apps Script. A URL do script fica na constante `API_URL`, no começo do `<script>` do `index.html`.
 
 O Apps Script responde a três pedidos:
 
