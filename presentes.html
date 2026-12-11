@@ -7,7 +7,7 @@
 <meta name="description" content="Lista de presentes do chá de casa nova de Elisa e Gustavo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Mesma linguagem do convite: cartão branco sobre azulejo sálvia. */
 :root{--sage:#8fa38a;--sage-l:#dfe6da;--sage-d:#5d7058;--ink:#4a5a46;--card:rgba(255,255,255,.93)}
@@ -44,8 +44,10 @@ footer{text-align:center;margin-top:10px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--sage-d);color:#fff;
   font:500 15px Jost,sans-serif;letter-spacing:.04em;text-decoration:none}
 .btn:focus-visible{outline:2px solid var(--sage-d);outline-offset:3px}
-.volt{background:#fbf3e4;border:1px solid #ecd9b4;border-radius:16px;padding:14px 20px;margin:0 0 26px;font-size:15px;color:#5e5032}
-.volt strong{font-weight:500}
+.volt{background:#fbf3e4;border:1px solid #ecd9b4;border-radius:16px;padding:14px 20px;margin:0 0 26px;font-size:15px;font-weight:600;color:#5e5032}
+.volt p{margin:0}
+.volt p+p{margin-top:8px}
+.ambos{background:#f3f6f1;border-radius:12px;padding:10px 14px;font-weight:500}
 /* reservas */
 .how{border:1px solid #dfe6da;border-radius:16px;padding:16px 20px;margin:0 0 26px}
 .how h2{font-size:15px;font-weight:500;margin:0 0 6px}
@@ -88,7 +90,7 @@ footer{text-align:center;margin-top:10px}
     <h1>Lista de Presentes</h1>
   </header>
 
-  <p class="intro">Nossa lista de presentes foi preparada no site do Zaffari e será enviada em PDF junto com as informações.</p>
+  <p class="intro">Nossa lista de presentes foi preparada no site do Zaffari.</p>
 
   <div class="box">
     <h2>📍 Lojas onde é possível comprar os presentes da lista:</h2>
@@ -104,12 +106,16 @@ footer{text-align:center;margin-top:10px}
     <p>Mas, claro, vocês também podem comprar os presentes em outras lojas, não precisa ser necessariamente no Zaffari!</p>
   </div>
 
-  <p class="volt"><strong>⚡ Atenção: nossa casa é 110V.</strong> Os aparelhos elétricos da lista precisam ser 110V (também chamado de 127V). Na loja, confira a voltagem antes de comprar: alguns códigos da lista ainda são da versão 220V.</p>
+  <div class="volt">
+    <p>⚡ Atenção: nossa casa é 110V. Os aparelhos elétricos da lista precisam ser 110V (também chamado de 127V).</p>
+    <p>⚠️ Alguns códigos da lista são da versão 220V. Na loja, confira a voltagem e peça o mesmo produto em 110V.</p>
+  </div>
 
   <div class="how" id="how" hidden>
     <h2>Escolha o que você vai levar</h2>
     <p>Toque no presente que você vai dar para reservá-lo. Assim ninguém repete o mesmo item.</p>
     <p>A reserva não guarda seu nome: ninguém, nem a gente, fica sabendo quem escolheu o quê. Mudou de ideia? Toque de novo no item para liberá-lo, usando o mesmo celular ou computador em que você reservou.</p>
+    <p class="ambos">Reservar o presente não confirma sua presença. Depois de escolher o presente, <a href="./#rsvp">confirme também sua presença no convite</a>.</p>
     <div class="bar">
       <span id="cont"></span>
       <label><input type="checkbox" id="livres"> Mostrar só os disponíveis</label>
