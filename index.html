@@ -103,7 +103,6 @@ td.n{text-align:right;white-space:nowrap}
       <p>Salvar na agenda</p>
       <div class="pills">
         <a class="pill" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ch%C3%A1%20de%20Casa%20Nova%20%E2%80%94%20Elisa%20e%20Gustavo&dates=20270130T150000/20270130T190000&ctz=America/Sao_Paulo&location=Sal%C3%A3o%20de%20festas%20%C2%B7%20R.%20Gen.%20C%C3%A2mara%2C%20413%20-%20Centro%20Hist%C3%B3rico%2C%20Porto%20Alegre%20-%20RS%2C%2090010-230">Google Agenda</a>
-        <button class="pill" type="button" id="ics">iPhone / Outlook</button>
       </div>
     </div>
     <div>
@@ -255,21 +254,6 @@ td.n{text-align:right;white-space:nowrap}
     el.hidden = false;
   };
   contar(); setInterval(contar, 60e3);
-
-  // ---------- Salvar na agenda (.ics) ----------
-  $('ics').onclick = () => {
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//cha-casa-nova//PT', 'BEGIN:VEVENT',
-      'UID:cha-casa-nova-elisa-gustavo-20270130', 'DTSTAMP:20261208T000000Z',
-      'DTSTART:20270130T180000Z', 'DTEND:20270130T220000Z',
-      'SUMMARY:Chá de Casa Nova — Elisa e Gustavo',
-      'LOCATION:Salão de festas · R. Gen. Câmara\\, 413 - Centro Histórico\\, Porto Alegre - RS\\, 90010-230',
-      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    a.download = 'cha-de-casa-nova.ics';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
 
   // ---------- Mural de recados ----------
   // Precisa do trecho "mural" no Apps Script; sem ele o mural simplesmente não aparece.

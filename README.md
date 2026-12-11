@@ -8,7 +8,7 @@ Site de confirmação de presença do chá de casa nova.
 
 - **Confirmação de presença:** o convidado diz se vai, quantas pessoas leva e pode deixar um recado.
 - **Como chegar:** abre o endereço no Google Maps ou no Waze.
-- **Salvar na agenda:** Google Agenda, ou um arquivo `.ics` para iPhone e Outlook.
+- **Salvar na agenda:** botão que abre o evento no Google Agenda.
 - **Contagem regressiva** até o dia da festa.
 - **Lista de presentes:** página separada ([`presentes.html`](presentes.html)) com os itens da lista do Bazar Zaffari e as lojas onde comprar. O convidado toca no item que vai dar para reservá-lo, e assim ninguém repete presente. A reserva é anônima: guarda só o código do produto e um identificador aleatório do navegador, que permite desfazer a reserva no mesmo aparelho.
 - **Mural de recados:** mostra os recados com o primeiro nome de quem escreveu.
